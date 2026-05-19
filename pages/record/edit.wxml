@@ -1,0 +1,53 @@
+<!-- pages/record/edit.wxml -->
+<view class="container">
+  <view class="form-group">
+    <text class="form-label">类型</text>
+    <view class="type-grid">
+      <block wx:if="{{category === 'health'}}">
+        <view wx:for="{{healthTypes}}" wx:key="value"
+          class="type-item {{form.type === item.value ? 'type-active' : ''}}"
+          data-type="{{item.value}}" bindtap="onSelectType">
+          {{item.label}}
+        </view>
+      </block>
+      <block wx:else>
+        <view wx:for="{{dailyTypes}}" wx:key="value"
+          class="type-item {{form.type === item.value ? 'type-active' : ''}}"
+          data-type="{{item.value}}" bindtap="onSelectType">
+          {{item.label}}
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">标题 *</text>
+    <input class="form-input" value="{{form.title}}" data-field="title" bindinput="onInput" placeholder="记录标题" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">日期</text>
+    <picker mode="date" value="{{form.date}}" bindchange="onPickDate">
+      <view class="form-input">{{form.date || '选择日期'}}</view>
+    </picker>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">详情</text>
+    <textarea class="form-textarea" value="{{form.detail}}" data-field="detail" bindinput="onInput" placeholder="详细描述..." />
+  </view>
+
+  <view wx:if="{{category === 'health'}}" class="form-group">
+    <text class="form-label">下次提醒日期（可选）</text>
+    <picker mode="date" value="{{form.nextDate}}" bindchange="onPickNextDate">
+      <view class="form-input">{{form.nextDate || '选择日期'}}</view>
+    </picker>
+  </view>
+
+  <view wx:if="{{form.type === 'expense'}}" class="form-group">
+    <text class="form-label">金额</text>
+    <input class="form-input" type="digit" value="{{form.amount}}" data-field="amount" bindinput="onInput" placeholder="0.00" />
+  </view>
+
+  <button class="save-btn" bindtap="onSave">保存记录</button>
+</view>

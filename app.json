@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/album/index",
+    "pages/mine/index",
+    "pages/pet/detail",
+    "pages/pet/edit",
+    "pages/photo/upload",
+    "pages/photo/view",
+    "pages/record/edit"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "宠忆录",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#f8b500",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "🐾 宠物"
+      },
+      {
+        "pagePath": "pages/album/index",
+        "text": "📸 相册"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "👤 我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

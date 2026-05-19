@@ -1,0 +1,35 @@
+page {
+  --color-dog: #f8b500;
+  --color-dog-light: #fceabb;
+  --color-cat: #4ecdc4;
+  --color-cat-light: #a1c4fd;
+  --color-other: #a29bfe;
+  --color-other-light: #dfe6e9;
+  --color-danger: #ff6b6b;
+  --color-text: #333333;
+  --color-text-light: #888888;
+  --color-bg: #f5f5f5;
+  --color-white: #ffffff;
+  --radius: 12px;
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  box-sizing: border-box;
+}
+
+.container {
+  padding: 16px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Global input/textarea fix for WeChat native components */
+input {
+  height: 46px;
+  line-height: 46px;
+}
+textarea {
+  line-height: 1.5;
+}

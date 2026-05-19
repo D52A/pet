@@ -1,0 +1,103 @@
+<!-- pages/pet/detail.wxml -->
+<view class="container" wx:if="{{pet}}">
+  <view class="detail-header" style="background:{{pet.theme.gradient}}">
+    <view class="detail-avatar">
+      <image wx:if="{{pet.avatar}}" src="{{pet.avatar}}" mode="aspectFill" class="detail-avatar-img" />
+      <text wx:else class="detail-avatar-emoji">{{pet.type === '猫' ? '🐱' : (pet.type === '狗' ? '🐕' : '🐾')}}</text>
+    </view>
+    <text class="detail-name">{{pet.name}}</text>
+    <text class="detail-desc">{{pet.breed}} · {{pet.gender}} · {{pet.age}}</text>
+  </view>
+
+  <view class="tab-bar">
+    <view wx:for="{{tabs}}" wx:key="key"
+      class="tab-item {{activeTab === item.key ? 'tab-active' : ''}}"
+      data-tab="{{item.key}}" bindtap="onSwitchTab">
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- Tab: 档案 -->
+  <view wx:if="{{activeTab === 'info'}}" class="tab-content">
+    <view class="info-list">
+      <view wx:for="{{fields}}" wx:key="label" class="info-row">
+        <text class="info-label">{{item.label}}</text>
+        <text class="info-value">{{item.value}}</text>
+      </view>
+    </view>
+    <view class="tab-action" bindtap="onEditPet">
+      <text>✏️ 编辑档案</text>
+    </view>
+  </view>
+
+  <!-- Tab: 照片 -->
+  <view wx:if="{{activeTab === 'photo'}}" class="tab-content">
+    <view class="photo-header">
+      <text class="photo-count">共 {{pet.photoCount || 0}} 张</text>
+      <view class="upload-btn" bindtap="onUploadPhoto">+ 上传照片</view>
+    </view>
+    <view wx:if="{{photoGroups.length === 0}}" class="empty-small">
+      <text>还没有照片，点击上传吧</text>
+    </view>
+    <view wx:for="{{photoGroups}}" wx:key="month" class="photo-month">
+      <text class="month-title">{{item.month}}</text>
+      <view class="photo-grid">
+        <view wx:for="{{item.photos}}" wx:key="id" wx:for-item="photo"
+          class="photo-cell" data-id="{{photo.id}}"
+          bindtap="onTapPhoto" bindlongpress="onLongPressPhoto">
+          <image src="{{photo.path}}" mode="aspectFill" class="photo-img" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Tab: 健康 -->
+  <view wx:if="{{activeTab === 'health'}}" class="tab-content">
+    <view class="record-header">
+      <text class="record-count">{{healthRecords.length}} 条记录</text>
+      <view class="add-record-btn" data-category="health" bindtap="onAddRecord">+ 添加</view>
+    </view>
+    <view wx:if="{{healthRecords.length === 0}}" class="empty-small">
+      <text>还没有健康记录</text>
+    </view>
+    <view wx:for="{{healthRecords}}" wx:key="id" class="record-card">
+      <view class="record-left">
+        <text class="record-type">
+          {{item.type === 'vaccine' ? '💉' : (item.type === 'deworming' ? '🐛' : (item.type === 'weight' ? '⚖️' : (item.type === 'medical' ? '🏥' : '📋')))}}
+        </text>
+      </view>
+      <view class="record-body">
+        <text class="record-title">{{item.title}}</text>
+        <text class="record-date">{{item.date}}</text>
+        <text wx:if="{{item.detail}}" class="record-detail">{{item.detail}}</text>
+        <text wx:if="{{item.nextDate}}" class="record-next">📅 下次: {{item.nextDate}}</text>
+      </view>
+      <view class="record-delete" data-id="{{item.id}}" bindtap="onDeleteRecord">×</view>
+    </view>
+  </view>
+
+  <!-- Tab: 日常 -->
+  <view wx:if="{{activeTab === 'daily'}}" class="tab-content">
+    <view class="record-header">
+      <text class="record-count">{{dailyRecords.length}} 条记录</text>
+      <view class="add-record-btn" data-category="daily" bindtap="onAddRecord">+ 添加</view>
+    </view>
+    <view wx:if="{{dailyRecords.length === 0}}" class="empty-small">
+      <text>还没有日常记录</text>
+    </view>
+    <view wx:for="{{dailyRecords}}" wx:key="id" class="record-card">
+      <view class="record-left">
+        <text class="record-type">
+          {{item.type === 'feeding' ? '🍖' : (item.type === 'activity' ? '🏃' : (item.type === 'expense' ? '💰' : '📝'))}}
+        </text>
+      </view>
+      <view class="record-body">
+        <text class="record-title">{{item.title}}</text>
+        <text class="record-date">{{item.date}}</text>
+        <text wx:if="{{item.detail}}" class="record-detail">{{item.detail}}</text>
+        <text wx:if="{{item.amount}}" class="record-amount">¥{{item.amount}}</text>
+      </view>
+      <view class="record-delete" data-id="{{item.id}}" bindtap="onDeleteRecord">×</view>
+    </view>
+  </view>
+</view>

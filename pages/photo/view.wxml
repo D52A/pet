@@ -1,0 +1,14 @@
+<!-- pages/photo/view.wxml -->
+<view class="viewer" wx:if="{{photo}}">
+  <swiper current="{{currentIndex}}" bindchange="onSwiperChange" class="swiper">
+    <swiper-item wx:for="{{allPhotos}}" wx:key="id">
+      <image src="{{item.path}}" mode="aspectFit" class="viewer-image" />
+    </swiper-item>
+  </swiper>
+
+  <view class="viewer-footer">
+    <text class="viewer-count">{{currentIndex + 1}} / {{allPhotos.length}}</text>
+    <text wx:if="{{photo.note}}" class="viewer-note">{{photo.note}}</text>
+    <text class="viewer-date">{{photo.takenDate}}</text>
+  </view>
+</view>

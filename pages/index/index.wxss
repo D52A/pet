@@ -1,0 +1,90 @@
+/* pages/index/index.wxss */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 20px;
+}
+.header-title {
+  font-size: 22px;
+  font-weight: 700;
+}
+.header-count {
+  font-size: 12px;
+  color: var(--color-text-light);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 0;
+}
+.empty-icon { font-size: 64px; margin-bottom: 16px; opacity: 0.5; }
+.empty-text { font-size: 16px; color: var(--color-text-light); margin-bottom: 8px; }
+.empty-hint { font-size: 13px; color: #bbb; }
+
+.pet-card {
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.pet-card:active { transform: scale(0.98); }
+
+.card-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.18);
+}
+.card-bg-circle-1 { width: 120px; height: 120px; right: -30px; top: -30px; }
+.card-bg-circle-2 { width: 70px; height: 70px; right: 40px; bottom: -25px; }
+
+.card-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+}
+.card-info { flex: 1; }
+.card-name { font-size: 20px; font-weight: 700; color: var(--color-text); }
+.card-desc { font-size: 12px; color: #666; margin-top: 4px; display: block; }
+
+.card-avatar {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.avatar-img { width: 56px; height: 56px; border-radius: 50%; }
+.avatar-placeholder { font-size: 28px; }
+
+.card-tags { display: flex; gap: 6px; margin-top: 14px; position: relative; z-index: 1; flex-wrap: wrap; }
+.tag {
+  font-size: 10px;
+  background: rgba(255,255,255,0.65);
+  border-radius: 10px;
+  padding: 3px 8px;
+  color: #555;
+}
+.tag-alert { background: rgba(255,107,107,0.2); color: #d63031; }
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  border: 2px dashed #ccc;
+  border-radius: var(--radius);
+  color: #999;
+  font-size: 15px;
+  margin-top: 8px;
+}
+.add-icon { font-size: 20px; }

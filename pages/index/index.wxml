@@ -1,0 +1,45 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="header-title">🐾 我的宠物</text>
+    <text class="header-count" wx:if="{{pets.length}}">{{pets.length}}只</text>
+  </view>
+
+  <view wx:if="{{pets.length === 0}}" class="empty">
+    <text class="empty-icon">🐾</text>
+    <text class="empty-text">还没有添加宠物</text>
+    <text class="empty-hint">点击下方按钮添加你的第一只宠物吧</text>
+  </view>
+
+  <view wx:for="{{pets}}" wx:key="id" class="pet-card"
+    style="background:{{item.theme.gradient}}"
+    data-id="{{item.id}}"
+    bindtap="onTapPet"
+    bindlongpress="onLongPressPet">
+
+    <view class="card-bg-circle card-bg-circle-1"></view>
+    <view class="card-bg-circle card-bg-circle-2"></view>
+
+    <view class="card-main">
+      <view class="card-info">
+        <text class="card-name">{{item.name}}</text>
+        <text class="card-desc">{{item.breed}} · {{item.gender}} · {{item.age}}</text>
+      </view>
+      <view class="card-avatar">
+        <image wx:if="{{item.avatar}}" src="{{item.avatar}}" mode="aspectFill" class="avatar-img" />
+        <text wx:else class="avatar-placeholder">{{item.type === '猫' ? '🐱' : (item.type === '狗' ? '🐕' : '🐾')}}</text>
+      </view>
+    </view>
+
+    <view class="card-tags">
+      <text class="tag">📸 {{item.photoCount}}张</text>
+      <text wx:if="{{item.hasVaccineAlert}}" class="tag tag-alert">💉 疫苗到期</text>
+      <text wx:if="{{item.joinDate}}" class="tag">{{item.joinDate}} 来家</text>
+    </view>
+  </view>
+
+  <view class="add-btn" bindtap="onAddPet">
+    <text class="add-icon">+</text>
+    <text>添加新宠物</text>
+  </view>
+</view>

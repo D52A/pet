@@ -1,0 +1,56 @@
+<!-- pages/pet/edit.wxml -->
+<view class="container">
+  <!-- Avatar -->
+  <view class="avatar-section" bindtap="onPickAvatar">
+    <image wx:if="{{form.avatar}}" src="{{form.avatar}}" mode="aspectFill" class="avatar-preview" />
+    <view wx:else class="avatar-placeholder">
+      <text class="avatar-placeholder-icon">📷</text>
+      <text class="avatar-placeholder-text">点击选择头像</text>
+    </view>
+  </view>
+
+  <!-- Form fields -->
+  <view class="form-group">
+    <text class="form-label">名字 *</text>
+    <input class="form-input" value="{{form.name}}" data-field="name" bindinput="onInput" placeholder="宠物名字" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">类型</text>
+    <input class="form-input" value="{{form.type}}" data-field="type" bindinput="onInput" placeholder="如：狗、猫、兔子..." />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">品种</text>
+    <input class="form-input" value="{{form.breed}}" data-field="breed" bindinput="onInput" placeholder="如：金毛、英短..." />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">性别</text>
+    <view class="gender-row">
+      <view class="gender-option {{form.gender === '公' ? 'active' : ''}}" data-value="公" bindtap="onSelectGender">公</view>
+      <view class="gender-option {{form.gender === '母' ? 'active' : ''}}" data-value="母" bindtap="onSelectGender">母</view>
+    </view>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">生日</text>
+    <picker mode="date" value="{{form.birthday}}" bindchange="onPickBirthday">
+      <view class="form-input form-picker">{{form.birthday || '选择日期'}}</view>
+    </picker>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">到家日期</text>
+    <picker mode="date" value="{{form.joinDate}}" bindchange="onPickJoinDate">
+      <view class="form-input form-picker">{{form.joinDate || '选择日期'}}</view>
+    </picker>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">备注</text>
+    <textarea class="form-textarea" value="{{form.notes}}" data-field="notes" bindinput="onInput" placeholder="性格、习惯等..." />
+  </view>
+
+  <button class="save-btn" bindtap="onSave">{{isEdit ? '保存修改' : '添加宠物'}}</button>
+</view>

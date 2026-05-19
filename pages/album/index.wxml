@@ -1,0 +1,28 @@
+<!-- pages/album/index.wxml -->
+<view class="container">
+  <view class="album-header">
+    <text class="album-title">📸 相册</text>
+  </view>
+
+  <scroll-view scroll-x class="filter-bar">
+    <view class="filter-item {{filterPetId === '' ? 'filter-active' : ''}}" data-id="" bindtap="onFilter">全部</view>
+    <view wx:for="{{pets}}" wx:key="id"
+      class="filter-item {{filterPetId === item.id ? 'filter-active' : ''}}"
+      data-id="{{item.id}}" bindtap="onFilter">
+      {{item.type === '猫' ? '🐱' : (item.type === '狗' ? '🐕' : '🐾')}} {{item.name}}
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{photoGrid.length === 0}}" class="empty">
+    <text class="empty-icon">📸</text>
+    <text class="empty-text">还没有照片</text>
+    <text class="empty-hint">在宠物详情页中上传照片吧</text>
+  </view>
+
+  <view class="photo-grid-large">
+    <view wx:for="{{photoGrid}}" wx:key="id"
+      class="photo-cell" data-id="{{item.id}}" data-petid="{{item.petId}}" bindtap="onTapPhoto">
+      <image src="{{item.path}}" mode="aspectFill" class="photo-img" />
+    </view>
+  </view>
+</view>

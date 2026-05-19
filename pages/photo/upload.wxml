@@ -1,0 +1,24 @@
+<!-- pages/photo/upload.wxml -->
+<view class="container">
+  <view class="image-picker" bindtap="onChooseImage">
+    <image wx:if="{{imagePath}}" src="{{imagePath}}" mode="aspectFill" class="picked-image" />
+    <view wx:else class="picker-placeholder">
+      <text class="picker-icon">📷</text>
+      <text class="picker-text">点击选择照片或拍照</text>
+    </view>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">备注</text>
+    <input class="form-input" value="{{note}}" bindinput="onInputNote" placeholder="给照片加个备注..." />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">拍摄日期</text>
+    <picker mode="date" value="{{takenDate}}" bindchange="onPickDate">
+      <view class="form-input">{{takenDate || '选择日期'}}</view>
+    </picker>
+  </view>
+
+  <button class="save-btn" bindtap="onSave">保存照片</button>
+</view>
